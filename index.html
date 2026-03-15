@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ankieta badawcza — Big Data &amp; BI w przedsiębiorstwach IT</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:        #f2f5f0;
+  --card:      #ffffff;
+  --inp:       #eef1ec;
+  --opt-bg:    #f5f7f3;
+  --opt-hover: #e6ebe3;
+  --sage-l:    #deeee4;
+  --text:      #1e2a1e;
+  --muted:     #6b7868;
+  --border:    #c8d4c4;
+  --accent:    #3a7d52;
+  --accent-d:  #2d6642;
+  --error:     #c0392b;
+}
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:'Source Sans 3',sans-serif; background:var(--bg); color:#1e2a1e; font-size:15px; line-height:1.7; }
+
+/* ══ COVER ══ */
+#cover {
+  min-height:100vh; display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  background:linear-gradient(150deg,#d6e8d0 0%,#c4daba 50%,#b8d4ae 100%);
+  padding:48px 24px; position:relative; overflow:hidden;
+}
+#cover::before { content:''; position:absolute; top:-130px; right:-130px; width:440px; height:440px; border-radius:50%; background:rgba(255,255,255,0.15); pointer-events:none; }
+#cover::after  { content:''; position:absolute; bottom:-90px; left:-90px;  width:320px; height:320px; border-radius:50%; background:rgba(255,255,255,0.10); pointer-events:none; }
+
+.cover-inner {
+  max-width:680px; width:100%;
+  background:rgba(255,255,255,0.90); backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.92); border-radius:20px;
+  padding:52px 56px; box-shadow:0 8px 48px rgba(0,0,0,0.10);
+  position:relative; z-index:1;
+}
+.cover-tag { display:inline-block; background:var(--accent); color:#fff; font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; padding:4px 14px; border-radius:20px; margin-bottom:24px; }
+.cover-title { font-family:'Lora',serif; font-size:28px; font-weight:700; line-height:1.3; color:#1e2a1e; margin-bottom:8px; }
+.cover-subtitle { font-family:'Lora',serif; font-size:14px; color:#3a7d52; font-style:italic; margin-bottom:28px; }
+.cover-divider { width:56px; height:3px; background:var(--accent); border-radius:2px; margin-bottom:28px; }
+.cover-intro { font-size:14.5px; color:#2a3428; line-height:1.85; margin-bottom:14px; }
+.cover-intro strong { color:#1e2a1e; }
+.cover-note { background:#e4f0e8; border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:12px 16px; font-size:13px; color:#1e4a2e; margin:20px 0 28px; }
+.cover-meta { display:flex; gap:20px; flex-wrap:wrap; margin-bottom:36px; }
+.cover-meta-item { display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted); }
+.cover-meta-item .icon { width:23px; height:23px; background:#e4f0e8; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; }
+.start-btn { display:inline-block; background:var(--accent); color:#fff; font-family:'Source Sans 3',sans-serif; font-size:15px; font-weight:600; padding:14px 38px; border-radius:50px; border:none; cursor:pointer; box-shadow:0 4px 18px rgba(58,125,82,0.25); transition:transform 0.2s,box-shadow 0.2s; }
+.start-btn:hover { transform:translateY(-2px); box-shadow:0 7px 24px rgba(58,125,82,0.35); }
+.cover-sign { margin-top:28px; font-size:12.5px; color:var(--muted); border-top:1px solid #c8d4c4; padding-top:16px; }
+
+/* ══ SURVEY HEADER ══ */
+#survey { display:none; }
+.survey-header { background:var(--accent); color:#fff; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,0.12); }
+.survey-header-title { font-family:'Lora',serif; font-size:14px; font-weight:600; opacity:.95; }
+.prog-wrap { display:flex; align-items:center; gap:10px; }
+.prog-bar-outer { width:140px; height:6px; background:rgba(255,255,255,0.3); border-radius:3px; overflow:hidden; }
+.prog-bar-inner { height:100%; background:#fff; border-radius:3px; transition:width 0.4s ease; width:0%; }
+.prog-label { font-size:11.5px; opacity:.85; white-space:nowrap; }
+
+/* ══ SURVEY BODY ══ */
+.survey-body { max-width:720px; margin:0 auto; padding:40px 24px 80px; }
+.block { margin-bottom:10px; }
+.block-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid #c8d4c4; }
+.block-num { width:32px; height:32px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
+.block-title { font-family:'Lora',serif; font-size:17px; font-weight:600; color:#1e2a1e; }
+
+/* ══ QUESTION CARD ══ */
+.q-wrap { background:var(--card); border:1.5px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:14px; transition:border-color 0.2s,box-shadow 0.2s; }
+.q-wrap:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px rgba(58,125,82,0.14); }
+.q-wrap.has-error { border-color:var(--error) !important; }
+.q-label { font-size:14.5px; font-weight:500; color:#1e2a1e; line-height:1.6; margin-bottom:14px; display:flex; gap:8px; }
+.q-num { background:#e4f0e8; color:var(--accent); font-size:11px; font-weight:700; padding:2px 7px; border-radius:4px; flex-shrink:0; margin-top:3px; height:fit-content; }
+.q-required { color:var(--error); margin-left:2px; }
+.q-hint { font-size:12px; color:var(--muted); margin-bottom:10px; font-style:italic; }
+.err-msg { font-size:12px; color:var(--error); margin-top:8px; display:none; }
+.q-wrap.has-error .err-msg { display:block; }
+
+/* ══ OPTIONS ══ */
+.opts { display:flex; flex-direction:column; gap:8px; }
+.opts.two-col { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opt { display:flex; align-items:center; gap:10px; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; cursor:pointer; font-size:13.5px; color:#2a3428; transition:background 0.15s,border-color 0.15s; line-height:1.4; user-select:none; background:var(--opt-bg); }
+.opt:hover { background:var(--opt-hover); border-color:#8ab89a; }
+.opt.selected { background:var(--sage-l); border-color:var(--accent); color:#1e2a1e; font-weight:500; }
+
+.opt-ind { width:18px; height:18px; border:2px solid var(--border); border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all 0.15s; }
+.opt.selected .opt-ind { border-color:var(--accent); background:var(--accent); }
+.opt-ind::after { content:''; width:6px; height:6px; background:#fff; border-radius:50%; opacity:0; transition:opacity 0.15s; }
+.opt.selected .opt-ind::after { opacity:1; }
+
+.opt-ind.sq { border-radius:4px; }
+.opt.selected .opt-ind.sq { background:var(--accent); border-color:var(--accent); }
+.opt-ind.sq::after { content:''; width:10px; height:8px; border-radius:0; background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain; opacity:0; }
+.opt.selected .opt-ind.sq::after { opacity:1; }
+
+/* ══ INNE FIELD ══ */
+.inne-field { display:none; margin-top:8px; padding:4px 0 0 28px; }
+.inne-field.visible { display:block; }
+.inne-input { width:100%; border:1.5px solid var(--border); border-radius:8px; padding:9px 12px; font-family:'Source Sans 3',sans-serif; font-size:13px; color:#1e2a1e; background:var(--inp); outline:none; transition:border-color 0.2s; line-height:1.5; }
+.inne-input:focus { border-color:var(--accent); }
+.inne-input::placeholder { color:#aaa; }
+
+/* ══ SCALE ══ */
+.scale-wrap { display:flex; flex-direction:column; gap:6px; }
+.scale-labels { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); padding:0 2px; }
+.scale-btns { display:flex; gap:6px; }
+.scale-btn { flex:1; padding:10px 4px; border:1.5px solid var(--border); border-radius:8px; background:var(--inp); cursor:pointer; font-size:13px; font-weight:500; color:var(--muted); transition:all 0.15s; font-family:'Source Sans 3',sans-serif; text-align:center; }
+.scale-btn:hover { background:var(--opt-hover); border-color:#8ab89a; color:#1e2a1e; }
+.scale-btn.selected { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+/* ══ TEXTAREA & SELECT ══ */
+.q-textarea { width:100%; border:1.5px solid var(--border); border-radius:8px; padding:12px 14px; font-family:'Source Sans 3',sans-serif; font-size:13.5px; color:#1e2a1e; line-height:1.6; resize:vertical; min-height:110px; outline:none; background:var(--inp); transition:border-color 0.2s; }
+.q-textarea:focus { border-color:var(--accent); }
+.q-select { width:100%; padding:10px 36px 10px 14px; border:1.5px solid var(--border); border-radius:8px; font-family:'Source Sans 3',sans-serif; font-size:13.5px; color:#1e2a1e; background:var(--inp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center; outline:none; cursor:pointer; appearance:none; transition:border-color 0.2s; }
+.q-select:focus { border-color:var(--accent); }
+
+/* ══ NAV ══ */
+.nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:32px; padding-top:20px; border-top:1px solid #c8d4c4; }
+.btn-prev { background:#ffffff; border:1.5px solid #c8d4c4; color:#6b7868; padding:11px 24px; border-radius:50px; cursor:pointer; font-family:'Source Sans 3',sans-serif; font-size:13.5px; font-weight:500; transition:all 0.15s; }
+.btn-prev:hover { border-color:var(--accent); color:var(--accent); }
+.btn-next { background:var(--accent); border:none; color:#fff; padding:11px 28px; border-radius:50px; cursor:pointer; font-family:'Source Sans 3',sans-serif; font-size:13.5px; font-weight:600; box-shadow:0 3px 12px rgba(58,125,82,0.22); transition:all 0.15s; }
+.btn-next:hover { transform:translateY(-1px); box-shadow:0 5px 16px rgba(58,125,82,0.32); }
+
+/* ══ THANK YOU ══ */
+#thankyou {
+  min-height:100vh; display:none;
+  align-items:center; justify-content:center;
+  background:linear-gradient(150deg,#d6e8d0 0%,#c4daba 50%,#b8d4ae 100%);
+  padding:48px 24px;
+}
+.ty-card {
+  background:rgba(255,255,255,0.90); backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.92); border-radius:20px;
+  padding:0; max-width:600px; width:100%;
+  box-shadow:0 8px 48px rgba(0,0,0,0.10); overflow:hidden;
+}
+.ty-banner {
+  background:var(--accent); padding:40px 48px 36px;
+  display:flex; flex-direction:column; align-items:flex-start;
+}
+.ty-check {
+  width:52px; height:52px; border-radius:50%;
+  background:rgba(255,255,255,0.20); border:2px solid rgba(255,255,255,0.50);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; color:#fff; margin-bottom:18px;
+}
+.ty-title { font-family:'Lora',serif; font-size:26px; font-weight:700; color:#fff; margin-bottom:6px; line-height:1.25; }
+.ty-subtitle { font-size:13.5px; color:rgba(255,255,255,0.75); font-style:italic; }
+.ty-body { padding:36px 48px; }
+.ty-body p { font-size:14px; color:#3a4a3a; line-height:1.8; margin-bottom:14px; }
+.ty-body p:last-child { margin-bottom:0; }
+.ty-body strong { color:#1e2a1e; }
+.ty-divider { height:1px; background:#c8d4c4; margin:20px 0; }
+.ty-sig { font-size:13px; color:var(--muted); }
+.ty-sig strong { color:#1e2a1e; }
+
+/* ══ SPINNER ══ */
+#sending-overlay { display:none; position:fixed; inset:0; background:rgba(242,245,240,0.82); backdrop-filter:blur(4px); z-index:999; align-items:center; justify-content:center; flex-direction:column; gap:16px; }
+.spinner { width:40px; height:40px; border:3px solid #c8d4c4; border-top-color:var(--accent); border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+@media(max-width:600px){
+  .cover-inner { padding:32px 22px; }
+  .cover-title { font-size:22px; }
+  .opts.two-col { grid-template-columns:1fr; }
+  .scale-btns { gap:3px; }
+  .scale-btn { padding:8px 2px; font-size:12px; }
+  .ty-banner { padding:28px 24px; }
+  .ty-body { padding:24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div id="cover">
+  <div class="cover-inner">
+    <span class="cover-tag">Badanie naukowe · 2025/2026</span>
+    <h1 class="cover-title">Rola Big Data i Business Intelligence w&nbsp;procesie podejmowania decyzji strategicznych w&nbsp;przedsiębiorstwach informatycznych</h1>
+    <p class="cover-subtitle">Ankieta badawcza dla pracowników sektora IT</p>
+    <div class="cover-divider"></div>
+    <p class="cover-intro">
+      <strong>Szanowni Państwo,</strong><br/>
+      jestem studentem III roku zarządzania na Wydziale Zarządzania Uniwersytetu Warszawskiego. W&nbsp;ramach pracy licencjackiej prowadzę badanie dotyczące wykorzystania narzędzi analitycznych, takich jak Big Data oraz systemy Business Intelligence, w&nbsp;procesach podejmowania decyzji strategicznych w&nbsp;firmach sektora IT.
+    </p>
+    <p class="cover-intro" style="margin-top:12px;">
+      Celem badania jest poznanie opinii praktyków na temat realnego wpływu tych technologii na&nbsp;jakość i&nbsp;skuteczność decyzji strategicznych. Pana/Pani doświadczenie jest dla mnie niezwykle cenne.
+    </p>
+    <div class="cover-note">
+      Ankieta jest <strong>anonimowa</strong> i&nbsp;zajmuje około <strong>5–7&nbsp;minut</strong>. Wyniki posłużą wyłącznie celom naukowym i&nbsp;zostaną przedstawione w&nbsp;formie zbiorczej.
+    </div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><span class="icon">🎓</span> Jan Wachowicz, UW&nbsp;WZ</div>
+      <div class="cover-meta-item"><span class="icon">📋</span> 18&nbsp;pytań · ~6&nbsp;minut</div>
+      <div class="cover-meta-item"><span class="icon">🔒</span> Anonimowa</div>
+    </div>
+    <button class="start-btn" onclick="startSurvey()">Rozpocznij wypełnianie →</button>
+    <div class="cover-sign">
+      Z wyrazami szacunku,<br/>
+      <strong>Jan Wachowicz</strong> · Student III roku Zarządzania, Wydział Zarządzania UW<br/>
+      Promotor: dr&nbsp;Tomasz Eisenbardt
+    </div>
+  </div>
+</div>
+
+<!-- ══ SURVEY ══ -->
+<div id="survey">
+  <div class="survey-header">
+    <div class="survey-header-title">Big Data &amp; BI w&nbsp;decyzjach strategicznych</div>
+    <div class="prog-wrap">
+      <div class="prog-bar-outer"><div class="prog-bar-inner" id="progBar"></div></div>
+      <span class="prog-label" id="progLabel">Sekcja 1 / 4</span>
+    </div>
+  </div>
+  <div class="survey-body" id="surveyBody"></div>
+</div>
+
+<!-- ══ THANK YOU ══ -->
+<div id="thankyou">
+  <div class="ty-card">
+    <div class="ty-banner">
+      <div class="ty-check">✓</div>
+      <h2 class="ty-title">Dziękuję za udział w&nbsp;badaniu</h2>
+      <p class="ty-subtitle">Ankieta została pomyślnie przesłana</p>
+    </div>
+    <div class="ty-body">
+      <p>
+        Pana/Pani odpowiedzi zostały zapisane i&nbsp;staną się cennym materiałem badawczym do&nbsp;pracy licencjackiej poświęconej roli Big Data i&nbsp;Business Intelligence w&nbsp;podejmowaniu decyzji strategicznych w&nbsp;przedsiębiorstwach informatycznych.
+      </p>
+      <p>
+        Wyniki zostaną przedstawione wyłącznie w&nbsp;formie zbiorczej i&nbsp;anonimowej. Żadne dane umożliwiające identyfikację respondenta nie&nbsp;będą publikowane.
+      </p>
+      <div class="ty-divider"></div>
+      <div class="ty-sig">
+        <strong>Jan Wachowicz</strong><br/>
+        Student III roku Zarządzania<br/>
+        Wydział Zarządzania, Uniwersytet Warszawski<br/>
+        Promotor: dr&nbsp;Tomasz Eisenbardt
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="sending-overlay">
+  <div class="spinner"></div>
+  <span style="font-size:14px;color:#666;">Wysyłanie odpowiedzi…</span>
+</div>
+
+<script>
+const APPS_SCRIPT_URL = "WSTAW_TUTAJ_URL_Z_GOOGLE_APPS_SCRIPT";
+
+// ══════════════════════════════════════════
+// PYTANIA
+// hasInne:true  → ostatnia opcja wywołuje pole tekstowe
+// inneLabel     → etykieta opcji "Inne" (domyślnie "Inne")
+// ══════════════════════════════════════════
+const SECTIONS = [
+  {
+    title:"Profil respondenta", num:1,
+    questions:[
+      {
+        id:"q1", type:"radio", required:true,
+        label:"Jaką rolę pełni Pan/Pani w firmie?",
+        options:["Menedżer / Kierownik","Analityk danych / BI","Programista / Inżynier",
+                 "Specjalista ds. strategii","Dyrektor / C-level","Inne (proszę wpisać)"],
+        hasInne:true,
+        inneLabel:"Inne (proszę wpisać)"
+      },
+      {
+        id:"q2", type:"radio", required:true,
+        label:"Jak długo pracuje Pan/Pani w sektorze IT?",
+        options:["Mniej niż 1 rok","1–3 lata","3–7 lat","7–15 lat","Powyżej 15 lat"]
+      },
+      {
+        id:"q3", type:"radio", required:true, cols:2,
+        label:"Ile osób zatrudnia Pana/Pani firma?",
+        options:["1–10 (mikro)","11–50 (mała)","51–250 (średnia)","Powyżej 250 (duża)"]
+      }
+    ]
+  },
+  {
+    title:"Narzędzia analityczne w firmie", num:2,
+    questions:[
+      {
+        id:"q4", type:"radio", required:true,
+        label:"Czy Pana/Pani firma korzysta z narzędzi Business Intelligence (np. Power BI, Tableau, Qlik)?",
+        options:["Tak, aktywnie","Tak, ale sporadycznie","Wdrożenie w toku","Nie korzystamy","Nie wiem"]
+      },
+      {
+        id:"q5", type:"checkbox", required:false,
+        hint:"Można zaznaczyć kilka odpowiedzi.",
+        label:"Z jakich narzędzi analitycznych korzysta firma?",
+        options:["Power BI","Tableau","Google Looker","Qlik Sense",
+                 "Apache Spark / Hadoop","Azure / AWS Analytics","Własne rozwiązania","Inne (proszę wpisać)"],
+        hasInne:true,
+        inneLabel:"Inne (proszę wpisać)"
+      },
+      {
+        id:"q6", type:"radio", required:true, cols:2,
+        label:"Czy firma przetwarza dane w&nbsp;skali, którą można określić jako Big&nbsp;Data?",
+        options:["Tak, w dużym stopniu","Tak, w ograniczonym zakresie","Nie, ale planujemy","Nie"]
+      },
+      {
+        id:"q6b", type:"textarea", required:false,
+        label:"Jeśli firma korzysta z&nbsp;narzędzi BI/Big Data — w&nbsp;jakim konkretnym celu je stosuje? Proszę opisać przykładowe zastosowanie."
+      }
+    ]
+  },
+  {
+    title:"Wpływ danych na decyzje strategiczne", num:3,
+    questions:[
+      {
+        id:"q7", type:"scale", required:true,
+        label:"Na ile decyzje strategiczne w&nbsp;Pana/Pani firmie są podejmowane na&nbsp;podstawie danych analitycznych?",
+        min:"Wyłącznie intuicja", max:"Wyłącznie dane", steps:5
+      },
+      {
+        id:"q8", type:"scale", required:true,
+        label:"Jak ocenia Pan/Pani jakość decyzji strategicznych odkąd firma zaczęła korzystać z analityki?",
+        min:"Znacznie gorsza", max:"Znacznie lepsza", steps:5
+      },
+      {
+        id:"q9", type:"radio", required:true,
+        label:"Jak często wyniki analizy danych faktycznie wpływają na zmianę decyzji strategicznej?",
+        options:["Bardzo często","Często","Rzadko","Prawie nigdy"]
+      },
+      {
+        id:"q10", type:"radio", required:true, cols:2,
+        label:"Który czynnik ma większy wpływ na&nbsp;decyzje strategiczne w&nbsp;Pana/Pani firmie?",
+        options:["Dane i analizy BI","Doświadczenie i intuicja kadry","Oba mają równy wpływ","Trudno ocenić"]
+      },
+      {
+        id:"q10b", type:"textarea", required:false,
+        label:"Czy może Pan/Pani opisać konkretną sytuację, w&nbsp;której dane analityczne wpłynęły (lub nie wpłynęły) na&nbsp;ważną decyzję strategiczną?"
+      }
+    ]
+  },
+  {
+    title:"Bariery, ocena i perspektywy", num:4,
+    questions:[
+      {
+        id:"q11", type:"checkbox", required:false,
+        hint:"Można zaznaczyć kilka odpowiedzi.",
+        label:"Jakie są największe bariery we&nbsp;wdrażaniu BI/Big Data w&nbsp;Pana/Pani firmie?",
+        options:["Wysokie koszty","Brak kompetencji pracowników","Opór kadry zarządzającej",
+                 "Brak danych wysokiej jakości","Problemy z bezpieczeństwem danych",
+                 "Brak czasu na wdrożenie","Inne (proszę wpisać)"],
+        hasInne:true,
+        inneLabel:"Inne (proszę wpisać)"
+      },
+      {
+        id:"q12", type:"scale", required:true,
+        label:"Jak ocenia Pan/Pani zaufanie kadry zarządzającej do rekomendacji algorytmów i systemów AI?",
+        min:"Brak zaufania", max:"Pełne zaufanie", steps:5
+      },
+      {
+        id:"q13", type:"scale", required:true,
+        label:"Jak ocenia Pan/Pani strategiczne znaczenie Big Data i&nbsp;BI dla konkurencyjności firmy w&nbsp;ciągu najbliższych 5&nbsp;lat?",
+        min:"Bez znaczenia", max:"Kluczowe", steps:5
+      },
+      {
+        id:"q14", type:"radio", required:true, cols:2,
+        label:"Czy firma planuje zwiększyć inwestycje w&nbsp;narzędzia analityczne w&nbsp;ciągu najbliższych 2&nbsp;lat?",
+        options:["Zdecydowanie tak","Raczej tak","Raczej nie","Zdecydowanie nie","Nie wiem"]
+      },
+      {
+        id:"q15", type:"textarea", required:false,
+        label:"Co, Pana/Pani zdaniem, powinno się zmienić, aby firmy IT lepiej wykorzystywały dane w&nbsp;procesach strategicznych? Proszę podzielić się swoją opinią."
+      }
+    ]
+  }
+];
+
+// ══ STATE ══
+let currentSection = 0;
+const answers = {};
+SECTIONS.forEach(sec => sec.questions.forEach(q => {
+  if(q.type==="checkbox") answers[q.id] = new Set();
+  if(q.hasInne)           answers[q.id+"_inne"] = "";
+}));
+
+function startSurvey(){
+  document.getElementById("cover").style.display="none";
+  document.getElementById("survey").style.display="block";
+  renderSection(0); updateProgress(); window.scrollTo(0,0);
+}
+
+// ══ RENDER ══
+function renderSection(idx){
+  const sec = SECTIONS[idx];
+  let gn = SECTIONS.slice(0,idx).reduce((a,s)=>a+s.questions.length,0);
+  let html = `<div class="block">
+    <div class="block-header">
+      <div class="block-num">${sec.num}</div>
+      <div class="block-title">${sec.title}</div>
+    </div>`;
+  sec.questions.forEach(q=>{ gn++; html+=buildQ(q,gn); });
+  const isLast = idx===SECTIONS.length-1;
+  html+=`<div class="nav-row">
+    ${idx>0?`<button class="btn-prev" onclick="prevSection()">← Wstecz</button>`:`<div></div>`}
+    <button class="btn-next" onclick="${isLast?'submitSurvey()':'nextSection()'}">
+      ${isLast?'Wyślij ankietę ✓':'Dalej →'}
+    </button>
+  </div></div>`;
+  document.getElementById("surveyBody").innerHTML=html;
+  sec.questions.forEach(q=>restoreDOM(q));
+}
+
+function buildQ(q,num){
+  const req  = q.required ? `<span class="q-required">*</span>` : "";
+  const hint = q.hint     ? `<div class="q-hint">${q.hint}</div>` : "";
+  let inner  = "";
+
+  if(q.type==="radio"){
+    const cls = q.cols===2 ? "opts two-col" : "opts";
+    inner = `<div class="${cls}" id="opts_${q.id}">`;
+    q.options.forEach((opt,i)=>{
+      const isInne = q.hasInne && i===q.options.length-1;
+      inner += `<div class="opt" data-q="${q.id}" data-v="${ea(opt)}" onclick="pickRadio(this,${isInne})">
+        <span class="opt-ind"></span>${opt}
+      </div>`;
+      if(isInne){
+        inner += `<div class="inne-field" id="inne_${q.id}">
+          <input type="text" class="inne-input" id="inne_input_${q.id}"
+            placeholder="Proszę opisać swoją rolę…"
+            oninput="answers['${q.id}_inne']=this.value"/>
+        </div>`;
+      }
+    });
+    inner += `</div>`;
+  }
+
+  else if(q.type==="checkbox"){
+    inner = `<div class="opts" id="opts_${q.id}">`;
+    q.options.forEach((opt,i)=>{
+      const isInne = q.hasInne && i===q.options.length-1;
+      inner += `<div class="opt" data-q="${q.id}" data-v="${ea(opt)}" onclick="pickCheckbox(this,${isInne})">
+        <span class="opt-ind sq"></span>${opt}
+      </div>`;
+      if(isInne){
+        inner += `<div class="inne-field" id="inne_${q.id}">
+          <input type="text" class="inne-input" id="inne_input_${q.id}"
+            placeholder="Proszę podać szczegóły…"
+            oninput="answers['${q.id}_inne']=this.value"/>
+        </div>`;
+      }
+    });
+    inner += `</div>`;
+  }
+
+  else if(q.type==="scale"){
+    const btns = Array.from({length:q.steps},(_,i)=>i+1).map(n=>
+      `<button type="button" class="scale-btn" data-q="${q.id}" data-v="${n}" onclick="pickScale(this)">${n}</button>`
+    ).join("");
+    inner = `<div class="scale-wrap">
+      <div class="scale-labels"><span>${q.min}</span><span>${q.max}</span></div>
+      <div class="scale-btns">${btns}</div>
+    </div>`;
+  }
+
+  else if(q.type==="textarea"){
+    inner = `<textarea class="q-textarea" id="${q.id}"
+      placeholder="Wpisz swoją odpowiedź…"
+      oninput="answers['${q.id}']=this.value.trim()"></textarea>`;
+  }
+
+  return `<div class="q-wrap" id="wrap_${q.id}">
+    <div class="q-label"><span class="q-num">${num}</span><span>${q.label}${req}</span></div>
+    ${hint}${inner}
+    <div class="err-msg">To pole jest wymagane.</div>
+  </div>`;
+}
+
+function ea(s){ return String(s).replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+
+// ══ INTERACTION ══
+function pickRadio(el, isInne){
+  const qid = el.dataset.q;
+  document.querySelectorAll(`.opt[data-q="${qid}"]`).forEach(o=>{
+    o.classList.remove("selected");
+  });
+  // Hide inne field first (in case switching away from it)
+  const f = document.getElementById("inne_"+qid);
+  if(f){ f.classList.remove("visible"); }
+
+  el.classList.add("selected");
+  answers[qid] = el.dataset.v;
+  document.getElementById("wrap_"+qid)?.classList.remove("has-error");
+
+  if(isInne && f){
+    f.classList.add("visible");
+    setTimeout(()=>document.getElementById("inne_input_"+qid)?.focus(),50);
+  }
+}
+
+function pickCheckbox(el, isInne){
+  const qid = el.dataset.q;
+  const val = el.dataset.v;
+  if(!answers[qid]) answers[qid]=new Set();
+
+  if(el.classList.contains("selected")){
+    el.classList.remove("selected");
+    answers[qid].delete(val);
+    if(isInne){
+      const f=document.getElementById("inne_"+qid);
+      if(f) f.classList.remove("visible");
+      answers[qid+"_inne"]="";
+    }
+  } else {
+    el.classList.add("selected");
+    answers[qid].add(val);
+    if(isInne){
+      const f=document.getElementById("inne_"+qid);
+      if(f){
+        f.classList.add("visible");
+        setTimeout(()=>document.getElementById("inne_input_"+qid)?.focus(),50);
+      }
+    }
+  }
+}
+
+function pickScale(el){
+  const qid=el.dataset.q;
+  document.querySelectorAll(`.scale-btn[data-q="${qid}"]`).forEach(b=>b.classList.remove("selected"));
+  el.classList.add("selected");
+  answers[qid]=parseInt(el.dataset.v);
+  document.getElementById("wrap_"+qid)?.classList.remove("has-error");
+}
+
+// ══ RESTORE ══
+function restoreDOM(q){
+  const val=answers[q.id];
+  if(q.type==="radio" && val){
+    document.querySelectorAll(`.opt[data-q="${q.id}"]`).forEach((el,i)=>{
+      if(el.dataset.v===val){
+        el.classList.add("selected");
+        const isInne=q.hasInne && i===q.options.length-1;
+        if(isInne){
+          const f=document.getElementById("inne_"+q.id);
+          if(f) f.classList.add("visible");
+        }
+      }
+    });
+    if(q.hasInne && answers[q.id+"_inne"]){
+      const inp=document.getElementById("inne_input_"+q.id);
+      if(inp) inp.value=answers[q.id+"_inne"];
+    }
+  }
+  else if(q.type==="checkbox" && val instanceof Set){
+    document.querySelectorAll(`.opt[data-q="${q.id}"]`).forEach((el,i)=>{
+      if(val.has(el.dataset.v)){
+        el.classList.add("selected");
+        const isInne=q.hasInne && i===q.options.length-1;
+        if(isInne){
+          const f=document.getElementById("inne_"+q.id);
+          if(f) f.classList.add("visible");
+        }
+      }
+    });
+    if(q.hasInne && answers[q.id+"_inne"]){
+      const inp=document.getElementById("inne_input_"+q.id);
+      if(inp) inp.value=answers[q.id+"_inne"];
+    }
+  }
+  else if(q.type==="scale" && val){
+    document.querySelector(`.scale-btn[data-q="${q.id}"][data-v="${val}"]`)?.classList.add("selected");
+  }
+  else if(q.type==="textarea" && val){
+    const el=document.getElementById(q.id); if(el) el.value=val;
+  }
+}
+
+// ══ VALIDATION ══
+function validateSection(){
+  let ok=true;
+  SECTIONS[currentSection].questions.forEach(q=>{
+    if(!q.required) return;
+    const val=answers[q.id];
+    const wrap=document.getElementById("wrap_"+q.id);
+    let empty=false;
+    if(q.type==="textarea") empty=!val||!val.trim();
+    else if(q.type==="checkbox") empty=false;
+    else empty=val===undefined||val===null||val==="";
+    if(empty){ wrap?.classList.add("has-error"); ok=false; }
+    else { wrap?.classList.remove("has-error"); }
+  });
+  return ok;
+}
+
+// ══ NAVIGATION ══
+function nextSection(){
+  if(!validateSection()){ document.querySelector(".has-error")?.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  currentSection++; renderSection(currentSection); updateProgress(); window.scrollTo({top:0,behavior:"smooth"});
+}
+function prevSection(){
+  currentSection--; renderSection(currentSection); updateProgress(); window.scrollTo({top:0,behavior:"smooth"});
+}
+function updateProgress(){
+  document.getElementById("progBar").style.width=Math.round((currentSection/SECTIONS.length)*100)+"%";
+  document.getElementById("progLabel").textContent=`Sekcja ${currentSection+1} / ${SECTIONS.length}`;
+}
+
+// ══ SUBMIT ══
+async function submitSurvey(){
+  if(!validateSection()){ document.querySelector(".has-error")?.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  document.getElementById("sending-overlay").style.display="flex";
+
+  const payload={timestamp:new Date().toISOString()};
+  SECTIONS.forEach(sec=>sec.questions.forEach(q=>{
+    const val=answers[q.id];
+    if(val instanceof Set){
+      let str=[...val].join(", ");
+      const inne=answers[q.id+"_inne"];
+      if(inne && val.has(q.inneLabel||"Inne (proszę wpisać)")) str+=` (inne: ${inne})`;
+      payload[q.id]=str;
+    } else { payload[q.id]=val??""; }
+  }));
+
+  // Also save inne fields for radio questions
+  SECTIONS.forEach(sec=>sec.questions.forEach(q=>{
+    if(q.hasInne && answers[q.id+"_inne"]) payload[q.id+"_inne"]=answers[q.id+"_inne"];
+  }));
+
+  try{
+    if(APPS_SCRIPT_URL && APPS_SCRIPT_URL!=="WSTAW_TUTAJ_URL_Z_GOOGLE_APPS_SCRIPT"){
+      await fetch(APPS_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    }
+  } catch(e){ console.warn("Błąd:",e); }
+
+  document.getElementById("sending-overlay").style.display="none";
+  document.getElementById("survey").style.display="none";
+  document.getElementById("thankyou").style.display="flex";
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
