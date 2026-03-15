@@ -253,7 +253,7 @@ body { font-family:'Source Sans 3',sans-serif; background:var(--bg); color:#1e2a
 </div>
 
 <script>
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6J0dlvV3WNixgOHQ2uvir6H9N09dpdbDVvFp3fBKJVcGFJuEwZ2RhgsGDk9afyD8J/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYxyDL-hI7yj7zKHZBvtt2tpHfqVCJ6EaxW2gEgs6YqFt5ZtMQVfBzWAqsb5OElYVL/exec";
 
 // ══════════════════════════════════════════
 // PYTANIA
@@ -628,7 +628,7 @@ async function submitSurvey(){
   }));
 
   try{
-    if(APPS_SCRIPT_URL && APPS_SCRIPT_URL!=="https://script.google.com/macros/s/AKfycby6J0dlvV3WNixgOHQ2uvir6H9N09dpdbDVvFp3fBKJVcGFJuEwZ2RhgsGDk9afyD8J/exec"){
+    if(APPS_SCRIPT_URL && APPS_SCRIPT_URL!=="WSTAW_TUTAJ_URL_Z_GOOGLE_APPS_SCRIPT"){
       await fetch(APPS_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
     }
   } catch(e){ console.warn("Błąd:",e); }
