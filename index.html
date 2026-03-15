@@ -266,15 +266,14 @@ const SECTIONS = [
     questions:[
       {
         id:"q1", type:"radio", required:true,
-        label:"Jaką rolę pełni Pan/Pani w firmie?",
+        label:"Jaką rolę pełni Pan/Pani w firmie?",
         options:["Menedżer / Kierownik","Analityk danych / BI","Programista / Inżynier",
                  "Specjalista ds. strategii","Dyrektor / C-level","Inne (proszę wpisać)"],
-        hasInne:true,
-        inneLabel:"Inne (proszę wpisać)"
+        hasInne:true, inneLabel:"Inne (proszę wpisać)"
       },
       {
         id:"q2", type:"radio", required:true,
-        label:"Jak długo pracuje Pan/Pani w sektorze IT?",
+        label:"Jak długo pracuje Pan/Pani w sektorze IT?",
         options:["Mniej niż 1 rok","1–3 lata","3–7 lat","7–15 lat","Powyżej 15 lat"]
       },
       {
@@ -289,7 +288,7 @@ const SECTIONS = [
     questions:[
       {
         id:"q4", type:"radio", required:true,
-        label:"Czy Pana/Pani firma korzysta z narzędzi Business Intelligence (np. Power BI, Tableau, Qlik)?",
+        label:"Czy Pana/Pani firma korzysta z narzędzi Business Intelligence (np. Power BI, Tableau, Qlik)?",
         options:["Tak, aktywnie","Tak, ale sporadycznie","Wdrożenie w toku","Nie korzystamy","Nie wiem"]
       },
       {
@@ -298,17 +297,16 @@ const SECTIONS = [
         label:"Z jakich narzędzi analitycznych korzysta firma?",
         options:["Power BI","Tableau","Google Looker","Qlik Sense",
                  "Apache Spark / Hadoop","Azure / AWS Analytics","Własne rozwiązania","Inne (proszę wpisać)"],
-        hasInne:true,
-        inneLabel:"Inne (proszę wpisać)"
+        hasInne:true, inneLabel:"Inne (proszę wpisać)"
       },
       {
         id:"q6", type:"radio", required:true, cols:2,
-        label:"Czy firma przetwarza dane w&nbsp;skali, którą można określić jako Big&nbsp;Data?",
+        label:"Czy firma przetwarza dane w skali, którą można określić jako Big Data?",
         options:["Tak, w dużym stopniu","Tak, w ograniczonym zakresie","Nie, ale planujemy","Nie"]
       },
       {
-        id:"q6b", type:"textarea", required:false,
-        label:"Jeśli firma korzysta z&nbsp;narzędzi BI/Big Data — w&nbsp;jakim konkretnym celu je stosuje? Proszę opisać przykładowe zastosowanie."
+        id:"q7", type:"textarea", required:false,
+        label:"Jeśli firma korzysta z narzędzi BI/Big Data — w jakim konkretnym celu je stosuje? Proszę opisać przykładowe zastosowanie."
       }
     ]
   },
@@ -316,28 +314,28 @@ const SECTIONS = [
     title:"Wpływ danych na decyzje strategiczne", num:3,
     questions:[
       {
-        id:"q7", type:"scale", required:true,
-        label:"Na ile decyzje strategiczne w&nbsp;Pana/Pani firmie są podejmowane na&nbsp;podstawie danych analitycznych?",
+        id:"q8", type:"scale", required:true,
+        label:"Na ile decyzje strategiczne w Pana/Pani firmie są podejmowane na podstawie danych analitycznych?",
         min:"Wyłącznie intuicja", max:"Wyłącznie dane", steps:5
       },
       {
-        id:"q8", type:"scale", required:true,
-        label:"Jak ocenia Pan/Pani jakość decyzji strategicznych odkąd firma zaczęła korzystać z analityki?",
+        id:"q9", type:"scale", required:true,
+        label:"Jak ocenia Pan/Pani jakość decyzji strategicznych odkąd firma zaczęła korzystać z analityki?",
         min:"Znacznie gorsza", max:"Znacznie lepsza", steps:5
       },
       {
-        id:"q9", type:"radio", required:true,
-        label:"Jak często wyniki analizy danych faktycznie wpływają na zmianę decyzji strategicznej?",
+        id:"q10", type:"radio", required:true,
+        label:"Jak często wyniki analizy danych faktycznie wpływają na zmianę decyzji strategicznej?",
         options:["Bardzo często","Często","Rzadko","Prawie nigdy"]
       },
       {
-        id:"q10", type:"radio", required:true, cols:2,
-        label:"Który czynnik ma większy wpływ na&nbsp;decyzje strategiczne w&nbsp;Pana/Pani firmie?",
+        id:"q11", type:"radio", required:true, cols:2,
+        label:"Który czynnik ma większy wpływ na decyzje strategiczne w Pana/Pani firmie?",
         options:["Dane i analizy BI","Doświadczenie i intuicja kadry","Oba mają równy wpływ","Trudno ocenić"]
       },
       {
-        id:"q10b", type:"textarea", required:false,
-        label:"Czy może Pan/Pani opisać konkretną sytuację, w&nbsp;której dane analityczne wpłynęły (lub nie wpłynęły) na&nbsp;ważną decyzję strategiczną?"
+        id:"q12", type:"textarea", required:false,
+        label:"Czy może Pan/Pani opisać konkretną sytuację, w której dane analityczne wpłynęły (lub nie wpłynęły) na ważną decyzję strategiczną?"
       }
     ]
   },
@@ -345,33 +343,32 @@ const SECTIONS = [
     title:"Bariery, ocena i perspektywy", num:4,
     questions:[
       {
-        id:"q11", type:"checkbox", required:false,
+        id:"q13", type:"checkbox", required:false,
         hint:"Można zaznaczyć kilka odpowiedzi.",
-        label:"Jakie są największe bariery we&nbsp;wdrażaniu BI/Big Data w&nbsp;Pana/Pani firmie?",
+        label:"Jakie są największe bariery we wdrażaniu BI/Big Data w Pana/Pani firmie?",
         options:["Wysokie koszty","Brak kompetencji pracowników","Opór kadry zarządzającej",
                  "Brak danych wysokiej jakości","Problemy z bezpieczeństwem danych",
                  "Brak czasu na wdrożenie","Inne (proszę wpisać)"],
-        hasInne:true,
-        inneLabel:"Inne (proszę wpisać)"
+        hasInne:true, inneLabel:"Inne (proszę wpisać)"
       },
       {
-        id:"q12", type:"scale", required:true,
-        label:"Jak ocenia Pan/Pani zaufanie kadry zarządzającej do rekomendacji algorytmów i systemów AI?",
+        id:"q14", type:"scale", required:true,
+        label:"Jak ocenia Pan/Pani zaufanie kadry zarządzającej do rekomendacji algorytmów i systemów AI?",
         min:"Brak zaufania", max:"Pełne zaufanie", steps:5
       },
       {
-        id:"q13", type:"scale", required:true,
-        label:"Jak ocenia Pan/Pani strategiczne znaczenie Big Data i&nbsp;BI dla konkurencyjności firmy w&nbsp;ciągu najbliższych 5&nbsp;lat?",
+        id:"q15", type:"scale", required:true,
+        label:"Jak ocenia Pan/Pani strategiczne znaczenie Big Data i BI dla konkurencyjności firmy w ciągu najbliższych 5 lat?",
         min:"Bez znaczenia", max:"Kluczowe", steps:5
       },
       {
-        id:"q14", type:"radio", required:true, cols:2,
-        label:"Czy firma planuje zwiększyć inwestycje w&nbsp;narzędzia analityczne w&nbsp;ciągu najbliższych 2&nbsp;lat?",
+        id:"q16", type:"radio", required:true, cols:2,
+        label:"Czy firma planuje zwiększyć inwestycje w narzędzia analityczne w ciągu najbliższych 2 lat?",
         options:["Zdecydowanie tak","Raczej tak","Raczej nie","Zdecydowanie nie","Nie wiem"]
       },
       {
-        id:"q15", type:"textarea", required:false,
-        label:"Co, Pana/Pani zdaniem, powinno się zmienić, aby firmy IT lepiej wykorzystywały dane w&nbsp;procesach strategicznych? Proszę podzielić się swoją opinią."
+        id:"q17", type:"textarea", required:false,
+        label:"Co, Pana/Pani zdaniem, powinno się zmienić, aby firmy IT lepiej wykorzystywały dane w procesach strategicznych? Proszę podzielić się swoją opinią."
       }
     ]
   }
