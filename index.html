@@ -382,7 +382,9 @@ SECTIONS.forEach(sec => sec.questions.forEach(q => {
   if(q.hasInne)           answers[q.id+"_inne"] = "";
 }));
 
+let surveyStartTime = null;
 function startSurvey(){
+  surveyStartTime = Date.now();
   document.getElementById("cover").style.display="none";
   document.getElementById("survey").style.display="block";
   renderSection(0); updateProgress(); window.scrollTo(0,0);
@@ -608,7 +610,19 @@ async function submitSurvey(){
   if(!validateSection()){ document.querySelector(".has-error")?.scrollIntoView({behavior:"smooth",block:"center"}); return; }
   document.getElementById("sending-overlay").style.display="flex";
 
-  const payload={timestamp:new Date().toISOString()};
+  const now = new Date();
+  const durationSec = surveyStartTime ? Math.round((Date.now()-surveyStartTime)/1000) : 0;
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  const hh = String(now.getHours()).padStart(2,'0');
+  const dd = String(now.getDate()).padStart(2,'0');
+  const mo = String(now.getMonth()+1).padStart(2,'0');
+  const yyyy = now.getFullYear();
+  const durationMin = Math.floor(durationSec/60);
+  const durationS = durationSec % 60;
+  const payload={
+    timestamp: dd+'.'+mo+'.'+yyyy+' '+hh+':'+mm,
+    czas_wypelniania: durationMin+'m '+durationS+'s'
+  };
   SECTIONS.forEach(sec=>sec.questions.forEach(q=>{
     const val=answers[q.id];
     if(val instanceof Set){
